@@ -1,0 +1,20 @@
+{
+  "name": "scholar-dictionary",
+  "version": "1.0.0",
+  "author": "Quentin Cochran",
+  "description": "Academic concept dictionary for Obsidian — track definitions from books and articles",
+  "main": "main.js",
+  "scripts": {
+    "dev": "node esbuild.config.mjs",
+    "build": "tsc -noEmit -skipLibCheck && node esbuild.config.mjs production"
+  },
+  "keywords": ["obsidian", "dictionary", "academic", "definitions"],
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^16.11.6",
+    "esbuild": "0.17.3",
+    "obsidian": "latest",
+    "tslib": "2.4.0",
+    "typescript": "4.7.4"
+  }
+}
