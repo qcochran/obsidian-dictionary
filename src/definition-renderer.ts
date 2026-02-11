@@ -56,7 +56,7 @@ export function registerDefinitionRenderer(plugin: ScholarDictionaryPlugin): voi
       });
       link.addEventListener("click", (e) => {
         e.preventDefault();
-        plugin.app.workspace.openLinkText(term.filePath, "");
+        void plugin.app.workspace.openLinkText(term.filePath, "");
       });
     }
   );

@@ -54,7 +54,7 @@ export class DefinitionModal extends Modal {
 
     const title = this.isEditMode
       ? `Edit: ${this.options.editTerm!.term}`
-      : "Add Definition";
+      : "Add definition";
     contentEl.createEl("h2", { text: title });
 
     const form = contentEl.createDiv({ cls: "scholar-dict-form" });
@@ -62,7 +62,7 @@ export class DefinitionModal extends Modal {
     // Term
     new Setting(form).setName("Term").setClass("scholar-dict-setting").addText((text) => {
       this.termInput = text.inputEl;
-      text.setPlaceholder("e.g. Consideration");
+      text.setPlaceholder("e.g. consideration");
       if (this.options.term) text.setValue(this.options.term);
       if (this.isEditMode) {
         text.setValue(this.options.editTerm!.term);
@@ -168,7 +168,7 @@ export class DefinitionModal extends Modal {
 
     new Setting(newSection)
       .setName("Source")
-      .setDesc("Author (Year) format")
+      .setDesc("Author (year) format")
       .setClass("scholar-dict-setting")
       .addText((text) => {
         this.newSourceInput = text.inputEl;
@@ -206,7 +206,7 @@ export class DefinitionModal extends Modal {
       text: "Save",
       cls: "mod-cta",
     });
-    saveBtn.addEventListener("click", () => this.save());
+    saveBtn.addEventListener("click", () => { void this.save(); });
 
     const cancelBtn = buttonContainer.createEl("button", { text: "Cancel" });
     cancelBtn.addEventListener("click", () => this.close());

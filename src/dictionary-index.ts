@@ -1,4 +1,4 @@
-import { App, TFile, TFolder, CachedMetadata } from "obsidian";
+import { App, TFile, TFolder } from "obsidian";
 import { DictionaryTerm, DefinitionEntry, ScholarDictionarySettings } from "./types";
 import { fuzzyScore } from "./utils";
 
@@ -12,7 +12,7 @@ export class DictionaryIndex {
     this.settings = settings;
   }
 
-  async initialize(): Promise<void> {
+  initialize(): void {
     this.terms.clear();
     const folder = this.app.vault.getAbstractFileByPath(
       this.settings.dictionaryFolder

@@ -64,7 +64,7 @@ export class DictionarySearchModal extends FuzzySuggestModal<DictionaryTerm> {
     if (this.mode === "link" && this.editor) {
       this.editor.replaceSelection(`[[${item.term}]]`);
     } else {
-      this.app.workspace.openLinkText(item.filePath, "");
+      void this.app.workspace.openLinkText(item.filePath, "");
     }
   }
 }

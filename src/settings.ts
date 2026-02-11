@@ -12,7 +12,7 @@ export class ScholarDictionarySettingTab extends PluginSettingTab {
   display(): void {
     const { containerEl } = this;
     containerEl.empty();
-    containerEl.createEl("h2", { text: "Personal Dictionary" });
+    new Setting(containerEl).setName("Personal dictionary").setHeading();
 
     new Setting(containerEl)
       .setName("Dictionary folder")
@@ -56,7 +56,7 @@ export class ScholarDictionarySettingTab extends PluginSettingTab {
 
     // --- Definition Cards how-to ---
     const card = containerEl.createDiv({ cls: "scholar-dict-settings-card" });
-    card.createEl("h4", { text: "Definition Cards" });
+    new Setting(card).setName("Definition cards").setHeading();
     card.createEl("p", {
       text: "Embed a definition card in any note using a code block:",
     });
@@ -70,12 +70,12 @@ export class ScholarDictionarySettingTab extends PluginSettingTab {
     });
 
     // --- Support ---
-    containerEl.createEl("h3", { text: "Support" });
+    new Setting(containerEl).setName("Support").setHeading();
     new Setting(containerEl)
       .setName("If you find this plugin useful, consider supporting its development!")
       .addButton((btn) =>
         btn
-          .setButtonText("GitHub Sponsors")
+          .setButtonText("GitHub sponsors")
           .setCta()
           .onClick(() => {
             window.open("https://github.com/sponsors/qcochran");

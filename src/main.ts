@@ -25,7 +25,7 @@ export default class ScholarDictionaryPlugin extends Plugin {
       } catch (e) {
         console.error("Personal Dictionary: failed to create folder", e);
       }
-      await this.index.initialize();
+      this.index.initialize();
       this.refreshDictionaryView();
     });
 
@@ -192,12 +192,12 @@ export default class ScholarDictionaryPlugin extends Plugin {
         const cache = this.app.metadataCache.getFileCache(file);
         const fm = cache?.frontmatter;
         if (!fm || String(fm.type || "").toLowerCase() !== "book") {
-          new Notice("This note doesn't have type: Book");
+          new Notice("This note doesn't have type: book");
           return;
         }
         const bookSource = this.buildBookSource(fm, file.basename);
         if (!bookSource) {
-          new Notice("Could not read Author/Year from this book note");
+          new Notice("Could not read author/year from this book note");
           return;
         }
         const selectedText = editor.getSelection().trim();
@@ -215,8 +215,8 @@ export default class ScholarDictionaryPlugin extends Plugin {
     });
 
     // Ribbon icon
-    this.addRibbonIcon("book-a", "Personal Dictionary", () => {
-      this.activateDictionaryView();
+    this.addRibbonIcon("book-a", "Personal dictionary", () => {
+      void this.activateDictionaryView();
     });
 
     // Settings tab
@@ -243,10 +243,12 @@ export default class ScholarDictionaryPlugin extends Plugin {
     fm: Record<string, unknown>,
     basename: string
   ): { source: string; sourceNote: string; term?: string } | null {
-    const author = fm.Author || fm.author;
-    const year = fm.Year || fm.year;
-    if (!author) return null;
-    const source = year ? `${author} (${year})` : String(author);
+    const rawAuthor = fm.Author || fm.author;
+    const rawYear = fm.Year || fm.year;
+    if (!rawAuthor) return null;
+    const author = Array.isArray(rawAuthor) ? rawAuthor.join(", ") : String(rawAuthor);
+    const year = rawYear ? (Array.isArray(rawYear) ? rawYear.join(", ") : String(rawYear)) : null;
+    const source = year ? `${author} (${year})` : author;
     return { source, sourceNote: basename };
   }
 
@@ -262,7 +264,7 @@ export default class ScholarDictionaryPlugin extends Plugin {
   private async activateDictionaryView(): Promise<void> {
     const existing = this.app.workspace.getLeavesOfType(VIEW_TYPE_DICTIONARY);
     if (existing.length > 0) {
-      this.app.workspace.revealLeaf(existing[0]);
+      void this.app.workspace.revealLeaf(existing[0]);
       return;
     }
 

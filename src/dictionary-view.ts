@@ -1,4 +1,4 @@
-import { ItemView, WorkspaceLeaf } from "obsidian";
+import { ItemView, WorkspaceLeaf, setIcon } from "obsidian";
 import type ScholarDictionaryPlugin from "./main";
 import { DefinitionModal } from "./definition-modal";
 import { DictionaryTerm } from "./types";
@@ -22,13 +22,14 @@ export class DictionaryView extends ItemView {
   }
 
   getDisplayText(): string {
-    return "Personal Dictionary";
+    return "Personal dictionary";
   }
 
   getIcon(): string {
     return "book-a";
   }
 
+  // eslint-disable-next-line @typescript-eslint/require-await
   async onOpen(): Promise<void> {
     const container = this.contentEl;
     container.empty();
@@ -127,7 +128,7 @@ export class DictionaryView extends ItemView {
       cls: "scholar-dict-view-item-btn",
       attr: { "aria-label": "Add definition to this term" },
     });
-    editBtn.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg>`;
+    setIcon(editBtn, "plus");
     editBtn.addEventListener("click", (e) => {
       e.stopPropagation();
       new DefinitionModal(this.app, this.plugin, { editTerm: term }).open();
@@ -140,7 +141,7 @@ export class DictionaryView extends ItemView {
         cls: "scholar-dict-view-item-btn",
         attr: { "aria-label": `New definition from ${firstSource.source}` },
       });
-      sameSourceBtn.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>`;
+      setIcon(sameSourceBtn, "copy");
       sameSourceBtn.addEventListener("click", (e) => {
         e.stopPropagation();
         new DefinitionModal(this.app, this.plugin, {
@@ -179,10 +180,11 @@ export class DictionaryView extends ItemView {
     }
 
     item.addEventListener("click", () => {
-      this.app.workspace.openLinkText(term.filePath, "");
+      void this.app.workspace.openLinkText(term.filePath, "");
     });
   }
 
+  // eslint-disable-next-line @typescript-eslint/require-await
   async onClose(): Promise<void> {
     this.contentEl.empty();
   }
