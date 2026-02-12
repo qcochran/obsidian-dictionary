@@ -12,7 +12,6 @@ export class ScholarDictionarySettingTab extends PluginSettingTab {
   display(): void {
     const { containerEl } = this;
     containerEl.empty();
-    new Setting(containerEl).setName("Personal dictionary").setHeading();
 
     new Setting(containerEl)
       .setName("Dictionary folder")

@@ -62,7 +62,7 @@ export class DefinitionModal extends Modal {
     // Term
     new Setting(form).setName("Term").setClass("scholar-dict-setting").addText((text) => {
       this.termInput = text.inputEl;
-      text.setPlaceholder("e.g. consideration");
+      text.setPlaceholder("consideration");
       if (this.options.term) text.setValue(this.options.term);
       if (this.isEditMode) {
         text.setValue(this.options.editTerm!.term);
@@ -78,7 +78,7 @@ export class DefinitionModal extends Modal {
       .setClass("scholar-dict-setting")
       .addText((text) => {
         this.aliasesInput = text.inputEl;
-        text.setPlaceholder("e.g. considerations, political consideration");
+        text.setPlaceholder("considerations, political consideration");
         if (this.isEditMode) {
           text.setValue(this.options.editTerm!.aliases.join(", "));
         }
@@ -92,7 +92,7 @@ export class DefinitionModal extends Modal {
       .setClass("scholar-dict-setting")
       .addText((text) => {
         this.tagsInput = text.inputEl;
-        text.setPlaceholder("e.g. behavior, political-science");
+        text.setPlaceholder("behavior, political-science");
         if (this.isEditMode) {
           text.setValue(this.options.editTerm!.tags.join(", "));
         }
@@ -172,7 +172,7 @@ export class DefinitionModal extends Modal {
       .setClass("scholar-dict-setting")
       .addText((text) => {
         this.newSourceInput = text.inputEl;
-        text.setPlaceholder("e.g. Zaller (1992)");
+        text.setPlaceholder("Zaller (1992)");
         if (this.options.source) text.setValue(this.options.source);
         return text;
       });
@@ -183,7 +183,7 @@ export class DefinitionModal extends Modal {
       .setClass("scholar-dict-setting")
       .addText((text) => {
         this.newSourceNoteInput = text.inputEl;
-        text.setPlaceholder("e.g. The Nature and Origins of Mass Opinion");
+        text.setPlaceholder("The Nature and Origins of Mass Opinion");
         if (this.options.sourceNote) text.setValue(this.options.sourceNote);
         return text;
       });
@@ -194,7 +194,7 @@ export class DefinitionModal extends Modal {
       .setClass("scholar-dict-setting")
       .addText((text) => {
         this.newPageInput = text.inputEl;
-        text.setPlaceholder("e.g. 40 or 40-42");
+        text.setPlaceholder("40 or 40-42");
         if (this.options.page) text.setValue(this.options.page);
         return text;
       });

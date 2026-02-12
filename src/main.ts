@@ -243,13 +243,20 @@ export default class ScholarDictionaryPlugin extends Plugin {
     fm: Record<string, unknown>,
     basename: string
   ): { source: string; sourceNote: string; term?: string } | null {
-    const rawAuthor = fm.Author || fm.author;
-    const rawYear = fm.Year || fm.year;
+    const rawAuthor = fm.Author ?? fm.author;
+    const rawYear = fm.Year ?? fm.year;
     if (!rawAuthor) return null;
-    const author = Array.isArray(rawAuthor) ? rawAuthor.join(", ") : String(rawAuthor);
-    const year = rawYear ? (Array.isArray(rawYear) ? rawYear.join(", ") : String(rawYear)) : null;
+    const author = this.coerceToString(rawAuthor);
+    const year = rawYear ? this.coerceToString(rawYear) : null;
     const source = year ? `${author} (${year})` : author;
     return { source, sourceNote: basename };
+  }
+
+  private coerceToString(value: unknown): string {
+    if (typeof value === "string") return value;
+    if (typeof value === "number") return String(value);
+    if (Array.isArray(value)) return value.map((v: unknown) => this.coerceToString(v)).join(", ");
+    return "";
   }
 
   private async ensureFolderExists(): Promise<void> {

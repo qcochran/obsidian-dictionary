@@ -29,7 +29,7 @@ export class DictionaryView extends ItemView {
     return "book-a";
   }
 
-  // eslint-disable-next-line @typescript-eslint/require-await
+  // eslint-disable-next-line @typescript-eslint/require-await -- onOpen must return Promise<void> per Obsidian ItemView interface
   async onOpen(): Promise<void> {
     const container = this.contentEl;
     container.empty();
@@ -60,7 +60,7 @@ export class DictionaryView extends ItemView {
     });
 
     const addBtn = actions.createEl("button", {
-      text: "+ Add",
+      text: "+ add",
       cls: "scholar-dict-view-add-btn",
     });
     addBtn.addEventListener("click", () => {
@@ -184,7 +184,7 @@ export class DictionaryView extends ItemView {
     });
   }
 
-  // eslint-disable-next-line @typescript-eslint/require-await
+  // eslint-disable-next-line @typescript-eslint/require-await -- onClose must return Promise<void> per Obsidian ItemView interface
   async onClose(): Promise<void> {
     this.contentEl.empty();
   }

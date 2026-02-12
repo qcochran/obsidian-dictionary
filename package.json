@@ -1,6 +1,6 @@
 {
   "name": "scholar-dictionary",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "author": "Quentin Cochran",
   "description": "Academic concept dictionary for Obsidian — track definitions from books and articles",
   "main": "main.js",
